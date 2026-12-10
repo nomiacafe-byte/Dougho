@@ -163,7 +163,7 @@ function protocolDisplay(x){
  if(x.preferment)return {duration:'Une nuit + 6 h',detail:'Avec préferment',note:'Préparation la veille'};
  const m=name.match(/(\d+)\s*h(?:\s+(\d{1,2})(?:\s*min)?)?/i);
  const duration=m?m[1]+' h'+(m[2]?' '+m[2]:''):Math.floor(x.mins/60)+' h'+(x.mins%60?' '+x.mins%60:'');
- let detail=name.replace(m?.[0]||'','').replace(/environ/gi,'').replace(/^[\s·]+|[\s·]+$/g,'').replace(/^\s*de levée\s*[·]?\s*/i,'').replace(/\s*de levée\s*$/i,'').trim();
+ let detail=name.replace(m?.[0]||'','').replace(/environ/gi,'').replace(/^[\s·]+|[\s·]+$/g,'').replace(/^\s*de levée\s*[·]?\s*/i,'').replace(/\s*de levée\s*$/i,'').replace(/^[\s·]+|[\s·]+$/g,'').trim();
  let note='';
  if(/^froid$/i.test(detail))detail='Fermentation au froid';
  if(/^ambiante$/i.test(detail))detail='À température ambiante';
